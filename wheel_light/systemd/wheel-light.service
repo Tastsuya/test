@@ -1,0 +1,15 @@
+[Unit]
+Description=Wheel Light
+
+[Service]
+Type=simple
+User=sozo
+WorkingDirectory=/home/sozo/wheel_light
+ExecStart=/usr/bin/python3 /home/sozo/main.py --config /home/sozo/wheel_light/config.ini
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target
